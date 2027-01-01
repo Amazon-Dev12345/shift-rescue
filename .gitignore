@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.log
+Thumbs.db
+coverage/
+test-results/
+*.csv
+
+/dist/
+/shift-rescue.html
+!docs/preview.png
+/dist/
+/build/

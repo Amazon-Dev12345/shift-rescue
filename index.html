@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Rescue · Volunteer coverage</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#c6f79d"/><path d="M8 21a12 12 0 0 1 21-8l3 3m0-9v9h-9M32 20a12 12 0 0 1-21 7l-3-3m0 9v-9h9" fill="none" stroke="#15493f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>
+    Shift Rescue
+  </div>
+  <div class="actions">
+    <span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Local only</span>
+    <button id="import"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> Import CSVs</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Find shift coverage</h1><p>Select the canceled assignment, then check who can take it.</p></div>
+    <div class="source" id="source"></div>
+  </div>
+  <div class="workspace">
+    <section class="panel roster" aria-labelledby="roster-head">
+      <div class="row heading"><h2 id="roster-head">Roster</h2><span id="count"></span></div>
+      <label id="filter-label">Search the roster<input id="filter" type="search" placeholder="Name, role or date"></label>
+      <div id="shifts" role="group" aria-label="Canceled assignment"></div>
+    </section>
+    <section class="panel results" aria-labelledby="options-head">
+      <div class="alert" id="gap"></div>
+      <div class="inside">
+        <h2 id="options-head">Coverage options</h2>
+        <div id="summary" role="status" aria-atomic="true"></div>
+        <div id="choice">
+          <label for="options">Choose a plan</label>
+          <select id="options"></select>
+          <div id="changes"></div>
+          <div class="outreach">
+            <div class="row">
+              <h3>Confirm availability</h3>
+              <button id="drafts"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> Draft messages</button>
+            </div>
+            <p>Availability may be out of date. Check each box only after that person agrees.</p>
+            <div id="confirm"></div>
+            <div class="row finish">
+              <span id="progress" role="status"></span>
+              <button id="export" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download new roster</button>
+            </div>
+          </div>
+        </div>
+        <details id="reason"><summary>How were these matches chosen?</summary><div id="explain"></div></details>
+      </div>
+    </section>
+  </div>
+  <footer>Files stay in this tab. Changing the plan clears confirmations. No messages are sent.</footer>
+</main>
+<dialog id="loader" aria-labelledby="load-title">
+  <div class="row"><h2 id="load-title">Load your team</h2><button class="close" aria-label="Close import">×</button></div>
+  <p>Choose UTF-8 files or paste both CSVs. Use the headings below. Loading replaces this session.</p>
+  <section>
+    <div class="row"><label for="roster">1. Roster</label><button class="link" id="roster-sample">Save sample CSV</button></div>
+    <code>id,date,start,end,role,volunteer</code>
+    <input type="file" id="roster-file" accept=".csv,text/csv" aria-label="Roster file">
+    <textarea id="roster" wrap="off" spellcheck="false" placeholder="One row per assignment"></textarea>
+  </section>
+  <section>
+    <div class="row"><label for="availability">2. Availability</label><button class="link" id="availability-sample">Save sample CSV</button></div>
+    <code>volunteer,skills,date,start,end</code>
+    <input type="file" id="availability-file" accept=".csv,text/csv" aria-label="Availability file">
+    <textarea id="availability" wrap="off" spellcheck="false" placeholder="One row per available time window"></textarea>
+  </section>
+  <p>Dates use YYYY-MM-DD. Times use HH:MM on the same day. Use unique names and IDs. Separate skills with | and match them to roles, for example Welcome|Audio.</p>
+  <div class="error" id="problem" role="alert"></div>
+  <div class="row commands"><button id="restore">Use sample team</button><button class="primary" id="load">Check roster</button></div>
+</dialog>
+<dialog id="mail" aria-labelledby="mail-title">
+  <div class="row"><h2 id="mail-title">Outreach drafts</h2><button class="close" aria-label="Close drafts">×</button></div>
+  <p>Review and send these requests yourself. No one has been contacted.</p>
+  <div id="messages"></div>
+  <div role="status" id="notice"></div>
+  <button class="primary" id="download-notes">Download drafts (.txt)</button>
+</dialog>
+</body></html>
